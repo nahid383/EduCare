@@ -1,0 +1,1399 @@
+{
+  "redirects": [
+    {
+      "source": "/books.html",
+      "destination": "/books/catalog.html",
+      "permanent": false
+    },
+    {
+      "source": "/physics.html",
+      "destination": "/physics/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/physics-1.html",
+      "destination": "/physics/chapter-01/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/vernier.html",
+      "destination": "/physics/chapter-01/vernier.html",
+      "permanent": false
+    },
+    {
+      "source": "/screw.html",
+      "destination": "/physics/chapter-01/screw.html",
+      "permanent": false
+    },
+    {
+      "source": "/physics-2.html",
+      "destination": "/physics/chapter-02/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/motion-type.html",
+      "destination": "/physics/chapter-02/cycle.html",
+      "permanent": false
+    },
+    {
+      "source": "/vector.html",
+      "destination": "/physics/chapter-02/vector.html",
+      "permanent": false
+    },
+    {
+      "source": "/distance.html",
+      "destination": "/physics/chapter-02/distance.html",
+      "permanent": false
+    },
+    {
+      "source": "/accel.html",
+      "destination": "/physics/chapter-02/acc.html",
+      "permanent": false
+    },
+    {
+      "source": "/kinematics.html",
+      "destination": "/physics/chapter-02/motion.html",
+      "permanent": false
+    },
+    {
+      "source": "/fall.html",
+      "destination": "/physics/chapter-02/fall.html",
+      "permanent": false
+    },
+    {
+      "source": "/physics-3.html",
+      "destination": "/physics/chapter-03/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/force-3.1.html",
+      "destination": "/physics/chapter-03/inertia.html",
+      "permanent": false
+    },
+    {
+      "source": "/force-3.3.html",
+      "destination": "/physics/chapter-03/net.html",
+      "permanent": false
+    },
+    {
+      "source": "/force-3.4.html",
+      "destination": "/physics/chapter-03/momentum.html",
+      "permanent": false
+    },
+    {
+      "source": "/force-3.5.html",
+      "destination": "/physics/chapter-03/collision.html",
+      "permanent": false
+    },
+    {
+      "source": "/force-3.6.html",
+      "destination": "/physics/chapter-03/force.html",
+      "permanent": false
+    },
+    {
+      "source": "/force-3.7.html",
+      "destination": "/physics/chapter-03/gravity.html",
+      "permanent": false
+    },
+    {
+      "source": "/force-3.8.html",
+      "destination": "/physics/chapter-03/reaction.html",
+      "permanent": false
+    },
+    {
+      "source": "/force-3.9.html",
+      "destination": "/physics/chapter-03/friction.html",
+      "permanent": false
+    },
+    {
+      "source": "/physics-4.html",
+      "destination": "/physics/chapter-04/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-4-0.html",
+      "destination": "/physics/chapter-04/work.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-4-1.html",
+      "destination": "/physics/chapter-04/ke.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-4-2.html",
+      "destination": "/physics/chapter-04/conserve.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-4-3.html",
+      "destination": "/physics/chapter-04/powerW.html",
+      "permanent": false
+    },
+    {
+      "source": "/physics-5.html",
+      "destination": "/physics/chapter-05/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-5-0.html",
+      "destination": "/physics/chapter-05/press.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-5-1.html",
+      "destination": "/physics/chapter-05/pressure.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-5-2.html",
+      "destination": "/physics/chapter-05/air.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-5-3.html",
+      "destination": "/physics/chapter-05/spring.html",
+      "permanent": false
+    },
+    {
+      "source": "/physics-6.html",
+      "destination": "/physics/chapter-06/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-6-0.html",
+      "destination": "/physics/chapter-06/temp.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-6-1.html",
+      "destination": "/physics/chapter-06/expand.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-6-2.html",
+      "destination": "/physics/chapter-06/melt.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-6-3.html",
+      "destination": "/physics/chapter-06/calor.html",
+      "permanent": false
+    },
+    {
+      "source": "/physics-7.html",
+      "destination": "/physics/chapter-07/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-7-0.html",
+      "destination": "/physics/chapter-07/osc.html",
+      "permanent": false
+    },
+    {
+      "source": "/pendulum.html",
+      "destination": "/physics/chapter-07/pendulum.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-7-1.html",
+      "destination": "/physics/chapter-07/wave.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-7-2.html",
+      "destination": "/physics/chapter-07/echo.html",
+      "permanent": false
+    },
+    {
+      "source": "/physics-8.html",
+      "destination": "/physics/chapter-08/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-8-0.html",
+      "destination": "/physics/chapter-08/mirror.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-8-1.html",
+      "destination": "/physics/chapter-08/plane.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-8-2.html",
+      "destination": "/physics/chapter-08/curved.html",
+      "permanent": false
+    },
+    {
+      "source": "/physics-9.html",
+      "destination": "/physics/chapter-09/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-9-0.html",
+      "destination": "/physics/chapter-09/bend.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-9-1.html",
+      "destination": "/physics/chapter-09/critical.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-9-2.html",
+      "destination": "/physics/chapter-09/lens.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-9-3.html",
+      "destination": "/physics/chapter-09/eye.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-9-4.html",
+      "destination": "/physics/chapter-09/color.html",
+      "permanent": false
+    },
+    {
+      "source": "/physics-10.html",
+      "destination": "/physics/chapter-10/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-10-0.html",
+      "destination": "/physics/chapter-10/scope.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-10-1.html",
+      "destination": "/physics/chapter-10/charge.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-10-2.html",
+      "destination": "/physics/chapter-10/cap.html",
+      "permanent": false
+    },
+    {
+      "source": "/physics-11.html",
+      "destination": "/physics/chapter-11/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-11-0.html",
+      "destination": "/physics/chapter-11/current.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-11-1.html",
+      "destination": "/physics/chapter-11/ohm.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-11-2.html",
+      "destination": "/physics/chapter-11/circuit.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-11-3.html",
+      "destination": "/physics/chapter-11/watts.html",
+      "permanent": false
+    },
+    {
+      "source": "/physics-12.html",
+      "destination": "/physics/chapter-12/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-12-0.html",
+      "destination": "/physics/chapter-12/mag.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-12-1.html",
+      "destination": "/physics/chapter-12/motor.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-12-2.html",
+      "destination": "/physics/chapter-12/generator.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-12-3.html",
+      "destination": "/physics/chapter-12/coil.html",
+      "permanent": false
+    },
+    {
+      "source": "/physics-13.html",
+      "destination": "/physics/chapter-13/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-13-0.html",
+      "destination": "/physics/chapter-13/half.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-13-1.html",
+      "destination": "/physics/chapter-13/digital.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-13-2.html",
+      "destination": "/physics/chapter-13/diode.html",
+      "permanent": false
+    },
+    {
+      "source": "/physics-14.html",
+      "destination": "/physics/chapter-14/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-14-0.html",
+      "destination": "/physics/chapter-14/lever.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-14-1.html",
+      "destination": "/physics/chapter-14/xray.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-14-2.html",
+      "destination": "/physics/chapter-14/ultrasound.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-0-14-3.html",
+      "destination": "/physics/chapter-14/fiber.html",
+      "permanent": false
+    },
+    {
+      "source": "/chemistry.html",
+      "destination": "/chemistry/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/chemistry-1.html",
+      "destination": "/chemistry/chapter-01/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-1-0.html",
+      "destination": "/chemistry/chapter-01/average.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-1-1.html",
+      "destination": "/chemistry/chapter-01/vessel.html",
+      "permanent": false
+    },
+    {
+      "source": "/chemistry-2.html",
+      "destination": "/chemistry/chapter-02/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-2-0.html",
+      "destination": "/chemistry/chapter-02/phase.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-2-1.html",
+      "destination": "/chemistry/chapter-02/diffuse.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-2-2.html",
+      "destination": "/chemistry/chapter-02/heatwax.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-2-3.html",
+      "destination": "/chemistry/chapter-02/distill.html",
+      "permanent": false
+    },
+    {
+      "source": "/chemistry-3.html",
+      "destination": "/chemistry/chapter-03/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-3-0.html",
+      "destination": "/chemistry/chapter-03/molecule.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-3-1.html",
+      "destination": "/chemistry/chapter-03/atom.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-3-2.html",
+      "destination": "/chemistry/chapter-03/isotope.html",
+      "permanent": false
+    },
+    {
+      "source": "/chemistry-4.html",
+      "destination": "/chemistry/chapter-04/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-4-0.html",
+      "destination": "/chemistry/chapter-04/period.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-4-1.html",
+      "destination": "/chemistry/chapter-04/trend.html",
+      "permanent": false
+    },
+    {
+      "source": "/chemistry-5.html",
+      "destination": "/chemistry/chapter-05/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-5-0.html",
+      "destination": "/chemistry/chapter-05/valence.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-5-1.html",
+      "destination": "/chemistry/chapter-05/ion.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-5-2.html",
+      "destination": "/chemistry/chapter-05/covalent.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-5-3.html",
+      "destination": "/chemistry/chapter-05/metal.html",
+      "permanent": false
+    },
+    {
+      "source": "/chemistry-6.html",
+      "destination": "/chemistry/chapter-06/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-6-0.html",
+      "destination": "/chemistry/chapter-06/mole.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-6-1.html",
+      "destination": "/chemistry/chapter-06/molar.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-6-2.html",
+      "destination": "/chemistry/chapter-06/percent.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-6-3.html",
+      "destination": "/chemistry/chapter-06/balancechem.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-6-4.html",
+      "destination": "/chemistry/chapter-06/limitChem.html",
+      "permanent": false
+    },
+    {
+      "source": "/chemistry-7.html",
+      "destination": "/chemistry/chapter-07/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-7-0.html",
+      "destination": "/chemistry/chapter-07/physical.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-7-1.html",
+      "destination": "/chemistry/chapter-07/redox.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-7-2.html",
+      "destination": "/chemistry/chapter-07/equilibrium.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-7-3.html",
+      "destination": "/chemistry/chapter-07/rate.html",
+      "permanent": false
+    },
+    {
+      "source": "/chemistry-8.html",
+      "destination": "/chemistry/chapter-08/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-8-0.html",
+      "destination": "/chemistry/chapter-08/enthalpy.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-8-1.html",
+      "destination": "/chemistry/chapter-08/electro.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-8-2.html",
+      "destination": "/chemistry/chapter-08/galvanic.html",
+      "permanent": false
+    },
+    {
+      "source": "/chemistry-9.html",
+      "destination": "/chemistry/chapter-09/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-9-0.html",
+      "destination": "/chemistry/chapter-09/acid.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-9-1.html",
+      "destination": "/chemistry/chapter-09/ph.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-9-2.html",
+      "destination": "/chemistry/chapter-09/neutral.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-9-3.html",
+      "destination": "/chemistry/chapter-09/hard.html",
+      "permanent": false
+    },
+    {
+      "source": "/chemistry-10.html",
+      "destination": "/chemistry/chapter-10/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-10-0.html",
+      "destination": "/chemistry/chapter-10/ore.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-10-1.html",
+      "destination": "/chemistry/chapter-10/brass.html",
+      "permanent": false
+    },
+    {
+      "source": "/chemistry-11.html",
+      "destination": "/chemistry/chapter-11/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-11-0.html",
+      "destination": "/chemistry/chapter-11/oil.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-11-1.html",
+      "destination": "/chemistry/chapter-11/hydro.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-11-2.html",
+      "destination": "/chemistry/chapter-11/functional.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-11-3.html",
+      "destination": "/chemistry/chapter-11/poly.html",
+      "permanent": false
+    },
+    {
+      "source": "/chemistry-12.html",
+      "destination": "/chemistry/chapter-12/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-12-0.html",
+      "destination": "/chemistry/chapter-12/salt.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-1-12-1.html",
+      "destination": "/chemistry/chapter-12/soap.html",
+      "permanent": false
+    },
+    {
+      "source": "/biology.html",
+      "destination": "/biology/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/biology-1.html",
+      "destination": "/biology/chapter-01/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-1-0.html",
+      "destination": "/biology/chapter-01/taxon.html",
+      "permanent": false
+    },
+    {
+      "source": "/biology-2.html",
+      "destination": "/biology/chapter-02/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-2-0.html",
+      "destination": "/biology/chapter-02/cell.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-2-1.html",
+      "destination": "/biology/chapter-02/tissue.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-2-2.html",
+      "destination": "/biology/chapter-02/microscope.html",
+      "permanent": false
+    },
+    {
+      "source": "/biology-3.html",
+      "destination": "/biology/chapter-03/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-3-0.html",
+      "destination": "/biology/chapter-03/division.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-3-1.html",
+      "destination": "/biology/chapter-03/meiosis.html",
+      "permanent": false
+    },
+    {
+      "source": "/biology-4.html",
+      "destination": "/biology/chapter-04/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-4-0.html",
+      "destination": "/biology/chapter-04/photo.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-4-1.html",
+      "destination": "/biology/chapter-04/respiration.html",
+      "permanent": false
+    },
+    {
+      "source": "/biology-5.html",
+      "destination": "/biology/chapter-05/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-5-0.html",
+      "destination": "/biology/chapter-05/mineral.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-5-1.html",
+      "destination": "/biology/chapter-05/food.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-5-2.html",
+      "destination": "/biology/chapter-05/digestion.html",
+      "permanent": false
+    },
+    {
+      "source": "/biology-6.html",
+      "destination": "/biology/chapter-06/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-6-0.html",
+      "destination": "/biology/chapter-06/osmosis.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-6-1.html",
+      "destination": "/biology/chapter-06/transpire.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-6-2.html",
+      "destination": "/biology/chapter-06/heart.html",
+      "permanent": false
+    },
+    {
+      "source": "/biology-7.html",
+      "destination": "/biology/chapter-07/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-7-0.html",
+      "destination": "/biology/chapter-07/stoma.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-7-1.html",
+      "destination": "/biology/chapter-07/breath.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-7-2.html",
+      "destination": "/biology/chapter-07/alveoli.html",
+      "permanent": false
+    },
+    {
+      "source": "/biology-8.html",
+      "destination": "/biology/chapter-08/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-8-0.html",
+      "destination": "/biology/chapter-08/kidney.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-8-1.html",
+      "destination": "/biology/chapter-08/dialysis.html",
+      "permanent": false
+    },
+    {
+      "source": "/biology-9.html",
+      "destination": "/biology/chapter-09/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-9-0.html",
+      "destination": "/biology/chapter-09/joint.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-9-1.html",
+      "destination": "/biology/chapter-09/elbow.html",
+      "permanent": false
+    },
+    {
+      "source": "/biology-10.html",
+      "destination": "/biology/chapter-10/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-10-0.html",
+      "destination": "/biology/chapter-10/light.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-10-1.html",
+      "destination": "/biology/chapter-10/nerve.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-10-2.html",
+      "destination": "/biology/chapter-10/hormone.html",
+      "permanent": false
+    },
+    {
+      "source": "/biology-11.html",
+      "destination": "/biology/chapter-11/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-11-0.html",
+      "destination": "/biology/chapter-11/flower.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-11-1.html",
+      "destination": "/biology/chapter-11/fertilize.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-11-2.html",
+      "destination": "/biology/chapter-11/embryo.html",
+      "permanent": false
+    },
+    {
+      "source": "/biology-12.html",
+      "destination": "/biology/chapter-12/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-12-0.html",
+      "destination": "/biology/chapter-12/dna.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-12-1.html",
+      "destination": "/biology/chapter-12/gene.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-12-2.html",
+      "destination": "/biology/chapter-12/sex.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-12-3.html",
+      "destination": "/biology/chapter-12/selection.html",
+      "permanent": false
+    },
+    {
+      "source": "/biology-13.html",
+      "destination": "/biology/chapter-13/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-13-0.html",
+      "destination": "/biology/chapter-13/pond.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-13-1.html",
+      "destination": "/biology/chapter-13/chain.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-13-2.html",
+      "destination": "/biology/chapter-13/diversity.html",
+      "permanent": false
+    },
+    {
+      "source": "/biology-14.html",
+      "destination": "/biology/chapter-14/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-14-0.html",
+      "destination": "/biology/chapter-14/plant.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-2-14-1.html",
+      "destination": "/biology/chapter-14/variety.html",
+      "permanent": false
+    },
+    {
+      "source": "/math.html",
+      "destination": "/math/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/math-1.html",
+      "destination": "/math/chapter-01/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-1-0.html",
+      "destination": "/math/chapter-01/rational.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-1-1.html",
+      "destination": "/math/chapter-01/decimal.html",
+      "permanent": false
+    },
+    {
+      "source": "/math-2.html",
+      "destination": "/math/chapter-02/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-2-0.html",
+      "destination": "/math/chapter-02/subsets.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-2-1.html",
+      "destination": "/math/chapter-02/union.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-2-2.html",
+      "destination": "/math/chapter-02/mapping.html",
+      "permanent": false
+    },
+    {
+      "source": "/math-3.html",
+      "destination": "/math/chapter-03/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-3-0.html",
+      "destination": "/math/chapter-03/square.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-3-1.html",
+      "destination": "/math/chapter-03/factor.html",
+      "permanent": false
+    },
+    {
+      "source": "/math-4.html",
+      "destination": "/math/chapter-04/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-4-0.html",
+      "destination": "/math/chapter-04/rootlog.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-4-1.html",
+      "destination": "/math/chapter-04/power.html",
+      "permanent": false
+    },
+    {
+      "source": "/math-5.html",
+      "destination": "/math/chapter-05/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-5-0.html",
+      "destination": "/math/chapter-05/linear.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-5-1.html",
+      "destination": "/math/chapter-05/roots.html",
+      "permanent": false
+    },
+    {
+      "source": "/math-6.html",
+      "destination": "/math/chapter-06/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-6-0.html",
+      "destination": "/math/chapter-06/parallel.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-6-1.html",
+      "destination": "/math/chapter-06/angles.html",
+      "permanent": false
+    },
+    {
+      "source": "/math-7.html",
+      "destination": "/math/chapter-07/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-7-0.html",
+      "destination": "/math/chapter-07/construct.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-7-1.html",
+      "destination": "/math/chapter-07/quadrilateral.html",
+      "permanent": false
+    },
+    {
+      "source": "/math-8.html",
+      "destination": "/math/chapter-08/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-8-0.html",
+      "destination": "/math/chapter-08/chord.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-8-1.html",
+      "destination": "/math/chapter-08/circle.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-8-2.html",
+      "destination": "/math/chapter-08/inscribed.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-8-3.html",
+      "destination": "/math/chapter-08/tangent.html",
+      "permanent": false
+    },
+    {
+      "source": "/math-9.html",
+      "destination": "/math/chapter-09/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-9-0.html",
+      "destination": "/math/chapter-09/trig.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-9-1.html",
+      "destination": "/math/chapter-09/complement.html",
+      "permanent": false
+    },
+    {
+      "source": "/math-10.html",
+      "destination": "/math/chapter-10/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-10-0.html",
+      "destination": "/math/chapter-10/elevation.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-10-1.html",
+      "destination": "/math/chapter-10/height.html",
+      "permanent": false
+    },
+    {
+      "source": "/math-11.html",
+      "destination": "/math/chapter-11/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-11-0.html",
+      "destination": "/math/chapter-11/ratio.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-11-1.html",
+      "destination": "/math/chapter-11/divide.html",
+      "permanent": false
+    },
+    {
+      "source": "/math-12.html",
+      "destination": "/math/chapter-12/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-12-0.html",
+      "destination": "/math/chapter-12/consistent.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-12-1.html",
+      "destination": "/math/chapter-12/cross.html",
+      "permanent": false
+    },
+    {
+      "source": "/math-13.html",
+      "destination": "/math/chapter-13/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-13-0.html",
+      "destination": "/math/chapter-13/series.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-13-1.html",
+      "destination": "/math/chapter-13/geometric.html",
+      "permanent": false
+    },
+    {
+      "source": "/math-14.html",
+      "destination": "/math/chapter-14/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-14-0.html",
+      "destination": "/math/chapter-14/partition.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-14-1.html",
+      "destination": "/math/chapter-14/similar.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-14-2.html",
+      "destination": "/math/chapter-14/symmetry.html",
+      "permanent": false
+    },
+    {
+      "source": "/math-15.html",
+      "destination": "/math/chapter-15/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-15-0.html",
+      "destination": "/math/chapter-15/area.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-15-1.html",
+      "destination": "/math/chapter-15/rearrange.html",
+      "permanent": false
+    },
+    {
+      "source": "/math-16.html",
+      "destination": "/math/chapter-16/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-16-0.html",
+      "destination": "/math/chapter-16/triangle.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-16-1.html",
+      "destination": "/math/chapter-16/arc.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-16-2.html",
+      "destination": "/math/chapter-16/cylinder.html",
+      "permanent": false
+    },
+    {
+      "source": "/math-17.html",
+      "destination": "/math/chapter-17/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-17-0.html",
+      "destination": "/math/chapter-17/ogive.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-3-17-1.html",
+      "destination": "/math/chapter-17/mean.html",
+      "permanent": false
+    },
+    {
+      "source": "/higher-math.html",
+      "destination": "/higher-math/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/higher-math-1.html",
+      "destination": "/higher-math/chapter-01/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-1-0.html",
+      "destination": "/higher-math/chapter-01/setops.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-1-1.html",
+      "destination": "/higher-math/chapter-01/function.html",
+      "permanent": false
+    },
+    {
+      "source": "/higher-math-2.html",
+      "destination": "/higher-math/chapter-02/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-2-0.html",
+      "destination": "/higher-math/chapter-02/polynomial.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-2-1.html",
+      "destination": "/higher-math/chapter-02/symmetric.html",
+      "permanent": false
+    },
+    {
+      "source": "/higher-math-3.html",
+      "destination": "/higher-math/chapter-03/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-3-0.html",
+      "destination": "/higher-math/chapter-03/hyp.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-3-1.html",
+      "destination": "/higher-math/chapter-03/center.html",
+      "permanent": false
+    },
+    {
+      "source": "/higher-math-4.html",
+      "destination": "/higher-math/chapter-04/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-4-0.html",
+      "destination": "/higher-math/chapter-04/bisect.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-4-1.html",
+      "destination": "/higher-math/chapter-04/compass.html",
+      "permanent": false
+    },
+    {
+      "source": "/higher-math-5.html",
+      "destination": "/higher-math/chapter-05/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-5-0.html",
+      "destination": "/higher-math/chapter-05/quad.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-5-1.html",
+      "destination": "/higher-math/chapter-05/exponential.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-5-2.html",
+      "destination": "/higher-math/chapter-05/intersect.html",
+      "permanent": false
+    },
+    {
+      "source": "/higher-math-6.html",
+      "destination": "/higher-math/chapter-06/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-6-0.html",
+      "destination": "/higher-math/chapter-06/ineq.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-6-1.html",
+      "destination": "/higher-math/chapter-06/region.html",
+      "permanent": false
+    },
+    {
+      "source": "/higher-math-7.html",
+      "destination": "/higher-math/chapter-07/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-7-0.html",
+      "destination": "/higher-math/chapter-07/infinite.html",
+      "permanent": false
+    },
+    {
+      "source": "/higher-math-8.html",
+      "destination": "/higher-math/chapter-08/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-8-0.html",
+      "destination": "/higher-math/chapter-08/radian.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-8-1.html",
+      "destination": "/higher-math/chapter-08/unitcircle.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-8-2.html",
+      "destination": "/higher-math/chapter-08/sine.html",
+      "permanent": false
+    },
+    {
+      "source": "/higher-math-9.html",
+      "destination": "/higher-math/chapter-09/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-9-0.html",
+      "destination": "/higher-math/chapter-09/logvalue.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-9-1.html",
+      "destination": "/higher-math/chapter-09/exp.html",
+      "permanent": false
+    },
+    {
+      "source": "/higher-math-10.html",
+      "destination": "/higher-math/chapter-10/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-10-0.html",
+      "destination": "/higher-math/chapter-10/binomial.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-10-1.html",
+      "destination": "/higher-math/chapter-10/term.html",
+      "permanent": false
+    },
+    {
+      "source": "/higher-math-11.html",
+      "destination": "/higher-math/chapter-11/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-11-0.html",
+      "destination": "/higher-math/chapter-11/coordinate.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-11-1.html",
+      "destination": "/higher-math/chapter-11/slope.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-11-2.html",
+      "destination": "/higher-math/chapter-11/shoelace.html",
+      "permanent": false
+    },
+    {
+      "source": "/higher-math-12.html",
+      "destination": "/higher-math/chapter-12/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-12-0.html",
+      "destination": "/higher-math/chapter-12/vec.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-12-1.html",
+      "destination": "/higher-math/chapter-12/addvec.html",
+      "permanent": false
+    },
+    {
+      "source": "/higher-math-13.html",
+      "destination": "/higher-math/chapter-13/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-13-0.html",
+      "destination": "/higher-math/chapter-13/cube.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-13-1.html",
+      "destination": "/higher-math/chapter-13/composite.html",
+      "permanent": false
+    },
+    {
+      "source": "/higher-math-14.html",
+      "destination": "/higher-math/chapter-14/overview.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-14-0.html",
+      "destination": "/higher-math/chapter-14/prob.html",
+      "permanent": false
+    },
+    {
+      "source": "/extra-4-14-1.html",
+      "destination": "/higher-math/chapter-14/trials.html",
+      "permanent": false
+    }
+  ]
+}
