@@ -56,8 +56,8 @@ export function mount(host,type){
  o.material.emissive.setHex(k===x?0xd38d0c:0)
  if(k===1||k===4)o.material.opacity=k===x?.45:.12
  }
- }else if(type==='cube')left.scale.setScalar(.65*x)
- else{left.scale.set(x*.64,y*.64,x*.64);right.scale.set(x*.64,z*.64,x*.64);left.position.y=-z*.32;right.position.y=y*.32}
+ }else if(type==='cube')left.scale.setScalar(7*x/(2+x))
+ else{const f=7.4/Math.max(x,y+z);left.scale.set(x*f,y*f,x*f);right.scale.set(x*f,z*f,x*f);left.position.y=-z*f/2;right.position.y=y*f/2}
  draw()
  }
  update.reset=()=>{scale=1;pitch=.28;yaw=type==='cell'?-.15:-.49}

@@ -1,7 +1,7 @@
 // Interactive laboratory extensions. Only curated systems are selectable.
 ;(()=>{
 const el=(tag,cls,parent=root)=>{const n=document.createElement(tag);n.className=cls;parent.append(n);return n}
-const fixed=(x,d=3)=>Number(x.toFixed(d))
+const fixed=(x,d=3)=>Number.isFinite(x)?(x&&Math.abs(x)<10**(-d)?x.toExponential(3):Number(x.toFixed(d))):'—'
 function viewport(parent,kind){
  const box=el('div','workshop',parent),canvas=el('div','glass',box),note=el('small','hint',box)
  let scene,last
@@ -31,12 +31,12 @@ function panel(host,spec,play,reset){
  let timer,render
  const show=()=>{for(let s of all)if(s.type==='range')s.closest('label').querySelector('output').value=s.value;render(...all.map(s=>+s.value));window.refreshQuantities?.()}
  const timeline=all.at(-1)
- timeline.pauseClock=stopNow;go.textContent=play;back.textContent='আগের মান'
+ timeline.dataset.tick=timeline.step;timeline.pauseClock=stopNow;go.textContent=play;back.textContent='আগের মান'
  go.onclick=()=>{
   if(timer)return stopNow()
   if(+timeline.value>=+timeline.max){timeline.value=0;show()}
   go.textContent='থামাও'
-  timer=setInterval(()=>{timeline.value=+timeline.value+Number(timeline.step);show();if(+timeline.value>=+timeline.max)stopNow()},host.classList.contains('drive')?600:120)
+  timer=setInterval(()=>{timeline.value=+timeline.value+Number(timeline.dataset.tick||timeline.step);show();if(+timeline.value>=+timeline.max)stopNow()},host.classList.contains('drive')?600:120)
  }
  all.forEach(s=>s.oninput=()=>{if(s===timeline||!timer)stopNow();show()})
  back.onclick=()=>{stopNow();all.forEach((s,i)=>s.value=start[i]);reset();go.textContent=play;show()}
@@ -55,17 +55,20 @@ if(g||id==='electro'){
  const pick=control(selector,'ইলেকট্রোড ও দ্রবণ',picks)
  const bind=panel(settings,[...(g?[['অ্যানোডে প্রাথমিক ঘনমাত্রা (mol/L)',[.05,1,.5,.05]],['ক্যাথোডে প্রাথমিক ঘনমাত্রা (mol/L)',[.05,1,.5,.05]],['বাহ্যিক রোধ (Ω)',[2,50,10,1]]]:[['উৎসের ধ্রুব প্রবাহ (A)',[0,1,.5,.05]]]),['অতিক্রান্ত সময় (s)',[0,600,120,10]]],'সময় এগিয়ে নাও',()=>{pick.value=0;app.reset()})
  pick.oninput=()=>settings.querySelector('input[type=range]').oninput()
- method.textContent=g?'২৫ °C, প্রতি পাত্রে ১ L। E = E° − (0.05916/2) log₁₀([অ্যানোড আয়ন]/[ক্যাথোড আয়ন])। I = E/R। আদর্শ দ্রবণ ও নগণ্য অভ্যন্তরীণ রোধ ধরে প্রতি ১০ s ধাপে আধানের হিসাব। ধাতুর পুরুত্বের পরিবর্তন বড় করে দেখানো।':'আদর্শ ধাতু স্থানান্তর। Q = It, n = Q/(zF), m = nM। F ≈ 96485 C/mol। একই ধাতুর দুই পাত, পর্যাপ্ত আয়ন ও ১০০% প্রবাহ দক্ষতা ধরা হয়েছে। উৎসের ভোল্টেজ নির্ণয় করা হয়নি। পুরুত্বের পরিবর্তন বড় করে দেখানো।'
+ method.textContent=g?'২৫ °C, প্রতি পাত্রে ১ L। E = E° − (0.05916/2) log₁₀([অ্যানোড আয়ন]/[ক্যাথোড আয়ন])। I = E/R। আদর্শ দ্রবণ ও নগণ্য অভ্যন্তরীণ রোধ ধরে পরিবর্তনশীল বিভব থেকে সংখ্যাগত সমাকলন। ধাতুর পুরুত্বের পরিবর্তন বড় করে দেখানো।':'আদর্শ ধাতু স্থানান্তর। Q = It, n = Q/(zF), m = nM। F ≈ 96485 C/mol। একই ধাতুর দুই পাত, পর্যাপ্ত আয়ন ও ১০০% প্রবাহ দক্ষতা ধরা হয়েছে। উৎসের ভোল্টেজ নির্ণয় করা হয়নি। পুরুত্বের পরিবর্তন বড় করে দেখানো।'
  bind((u,v,w,time)=>{
   let [a,b]=combos[+pick.value],A=metals[a],B=metals[b],z=a==='Ag'?1:2,t=g?time:v
   let q=0,E=0,I=u
   if(g){
-   for(let i=0;i<=t;i+=10){
-    const n=q/192970
-    E=B[0]-A[0]-.02958*Math.log10((u+n)/(v-n));I=E/w
-    if(i<t)q+=10*I
+   const data=discharge.system(+pick.value,u,v).state(w,t)
+   root.classList.toggle('outOfCell',!data.length)
+   if(!data.length){
+    detail.textContent='এই মেরুত্ব বা সময়ে নির্ভরযোগ্য ফল নেই।'
+    result.textContent=half.textContent='';return
    }
+   q=data[2];E=data[6];I=data[7]
   }else q=I*t
+  if(!Number.isFinite(q)){detail.textContent='গণনার নির্ভুলতা অতিক্রান্ত';result.textContent=half.textContent='';return}
   const n=q/(96485*z),f=Math.sqrt(Math.min(1,q/(g?350:600))),e=z===2?'2e⁻':'e⁻',anion=a==='Ag'?'NO₃⁻':'SO₄²⁻'
   const left=(g?'− ':'+ ')+a,right=(g?'+ ':'− ')+b
   app.set({a,b,f,I,t:I?t:0,g})
@@ -82,7 +85,7 @@ if(g||id==='electro'){
  const timer=settings.querySelectorAll('input')[settings.querySelectorAll('input').length-1]
  const duration=el('button','duration',settings.querySelector('.commands'))
  duration.textContent='সময় + 600 s'
- duration.onclick=()=>{timer.max=+timer.max+600;duration.disabled=+timer.max>=3600;duration.textContent='সীমা '+timer.max+' s'+(duration.disabled?'':' · +600');timer.oninput()}
+ duration.onclick=()=>{timer.max=+timer.max+600;duration.textContent='সময় + 600 s';timer.oninput()}
  settings.querySelector('.commands button:nth-child(2)').addEventListener('click',()=>{timer.max=600;duration.disabled=false;duration.textContent='সময় + 600 s'})
  settings.querySelector('.commands').insertBefore(duration,settings.querySelector('.commands button:nth-child(2)'))
  const scrub=e=>{const b=detail.getBoundingClientRect();timer.value=(e.clientX-b.left)/b.width*timer.max;timer.oninput()}
@@ -131,7 +134,7 @@ if([ 'physical','neutral','redox','rate','limitChem','hard','acid','balancechem'
    }else if(acid){
     const a=i?'NO₃':'Cl',b=j?'K':'Na'
     L='H'+a;R=b+'OH';eq=L+' + '+R+' → '+b+a+' + H₂O'
-    const d=(first-second)/200,ph=Math.abs(d)<1e-10?7:d>0?-log10(d):14+log10(-d)
+    const d=(first-second)/200,ph=7-Math.asinh((x-y)/4e-7)/Math.LN10
     obs='উৎপন্ন পানি '+fixed(n)+' mmol · চূড়ান্ত pH '+fixed(ph,2)
     amount='শেষে '+(ph===7?'নিরপেক্ষ':ph<7?'অম্লীয়':'ক্ষারীয়')+' · নির্দেশকের আনুমানিক রং'
     if(p===100)fill=ph===7?'#21b77e':ph<7?'#e45862':'#7b68dd'
@@ -142,7 +145,7 @@ if([ 'physical','neutral','redox','rate','limitChem','hard','acid','balancechem'
     solid=white;obs=i||j?'সব আয়ন দ্রবণেই থাকে':'সাদা ক্যালসিয়াম কার্বনেট তলায় জমে'
     amount='অধঃক্ষেপ '+fixed(n)+' mmol · '+fixed(100.09*n)+' mg'
    }
-   progress=n/15
+   progress=n/Math.max(15,first,second)
   }
   picture.innerHTML='<svg viewBox="0 0 600 255">'+text(109,43,L,aqua,24)+text(491,43,R,gold,24)+arrow(102,67,183,114)+arrow(498,67,417,114)+rect(171,103,258,119,fill,10)+line(168,50,168,225)+line(432,50,432,225)+line(168,225,432,225)+(metal?rect(215,50,thickness,149,metal==='Cu'?'#ea955f':'#bdccda'):'')+(solid?repeat(Math.round(100*progress),k=>dot(redox?211+(thickness+7)*(k%2):183+(k*53)%234,redox?110+(k*23)%88:215-6*Math.floor(k/20),4,solid)):repeat(rate?round(x*40):40,k=>dot(188+k%10*25,122+Math.floor(k/10)*26,6,k<(rate?round(x*40):40)*progress?gold:aqua)))+'</svg>'
   state.innerHTML='<b>'+eq+'</b>'+obs+'<br>'+amount
@@ -181,8 +184,14 @@ for(let key of ['period','atom','groups','trend'])notes[key]='শক্তিস
 for(let key of ['phase','phasePhysics','diffuse','metal'])notes[key]=key==='metal'?'মুক্ত ইলেকট্রনের গড় গতি ক্ষেত্রের বিপরীতে।':key==='diffuse'?'একই তাপমাত্রায় হালকা গ্যাসের কণার গড় দ্রুতি বেশি।':'১ atm চাপে পানির কণার প্রতীকী গতি। দশা পরিবর্তনের সীমানায় একটি দশা দেখানো।'
 for(let key of ['unitcircle','radian','circle','arc'])notes[key]='সবুজ চাপে কোণ বাড়ার প্রভাব দেখো। এখানে ব্যাসার্ধ একক ধরে দেখানো।'
 for(let key of ['hyp','triangle','vector','slope'])notes[key]='সবুজ অনুভূমিক বাহু, সোনালি উল্লম্ব বাহু, লাল অতিভুজ।'
+const spatial='echo ultrasound pendulum current ohm switchCircuit circuit watts coil net force work mole square ratio prob'.split(' ')
+if(spatial.includes(id)){
+ root.classList.add('spatial')
+ notes[id]=({echo:'শব্দ দেয়ালে প্রতিফলিত হয়ে উৎসে ফেরে।',ultrasound:'প্রতিফলিত স্পন্দন প্রোবে ফিরে আসে।',pendulum:'চালালে একই সময়ে গোলকের অবস্থান বদলায়।',coil:'পাকের ঘনত্ব প্রতীকী। দুই কাঁটা পরিবর্তী বিভব দেখায়।',square:'চার অংশ জুড়ে একটি বর্গ।',ratio:'সমান রঙের খণ্ডগুলোর অনুপাত তুলনা করো।',prob:'লাল ও নীল বলের অনুপাত দেখো।',mole:'প্রতীকী নমুনায় লাল অক্সিজেন ও সাদা হাইড্রোজেন।',net:'সাদা তীর লব্ধি বল।',force:'সাদা তীর লব্ধি বল।',work:'বল ও সরণের মধ্যবর্তী কোণ।'})[id]||'আলোকিত কণা তারে ইলেকট্রনের দিক দেখায়।'
+}
 if(notes[id]){
  const holder=el('div','model3');$('.stage').before(holder)
+ if(['current','ohm','switchCircuit','circuit','watts'].includes(id))notes[id]='নীল কণা ইলেকট্রন · লাল প্রান্ত ধনাত্মক।'
  el('div','guide',holder).textContent=notes[id]
  const scene=viewport(holder,id==='toss'?'fall':id)
  let t=0,clock
@@ -198,7 +207,7 @@ if(notes[id]){
   }
   render3D=updateCollision
  }
- if(id!=='collision')render3D=()=>scene.set({values,t})
+ if(id!=='collision')render3D=()=>{if((spatial.includes(id)||!root.classList.contains('scaled'))&&!root.classList.contains('badMain'))scene.set({values,t,time:elapsed,connected:closedLoop})}
  if(id==='toss'){
   root.append(holder)
   render3D=()=>{const {top,Y}=flight(...values);scene.set({values:[Math.sqrt(Math.max(0,(top||1)-Y)/4.9),top||1],t:0})}

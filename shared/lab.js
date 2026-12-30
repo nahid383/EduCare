@@ -10,12 +10,12 @@ if(typeof location!=='undefined'){
  for(const el of modes)if(new URL(el.href).search===location.search)el.setAttribute('aria-current','page')
 }
 const id=template?selected:root.dataset.model,m=models[id],c=m.controls,v=m.view
-const fmt=x=>abs(x)>1e-12&&abs(x)<.0001?x.toExponential(2):String(+x.toFixed(4)),gold='#ffc15f',aqua='#52efd0',white='#ecf6ff',navy='#10294a'
+const fmt=x=>abs(x)>1e8?x.toExponential(4):abs(x)>1e-12&&abs(x)<.0001?x.toExponential(2):String(+x.toFixed(4)),gold='#ffc15f',aqua='#52efd0',white='#ecf6ff',navy='#10294a'
 const line=(x,y,X,Y,color=white,w=2)=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+color+'" stroke-width="'+w+'" />'
 const rect=(x,y,w,h,color,r=4)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+color+'" rx="'+r+'"/>'
 const dot=(x,y,r,color=gold)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>'
 const text=(x,y,s,color=white,size=19)=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+color+'" text-anchor="middle">'+s+'</text>'
-const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const repeat=(n,f)=>Array.from({length:Math.min(1200,n)},(_,i)=>f(i)).join('')
 root.innerHTML='<p>'+m.task+'</p><div class="stage"><svg viewBox="0 0 600 270" aria-label="'+m.task+'"></svg></div><div class="tools"></div><div class="values"><span></span><b aria-live="polite"></b></div>'+c.map(k=>'<label>'+k.label+'<output></output><input type="range" aria-label="'+k.label+'" min="'+k.min+'" max="'+k.max+'" step="'+k.step+'" value="'+k.value+'"></label>').join('')
 const $=s=>root.querySelector(s),svg=$('svg'),inputs=[...root.querySelectorAll('input')],outputs=[...root.querySelectorAll('output')]
 let closedLoop=true, chartMode=false
@@ -23,7 +23,7 @@ let tossPaint,values=c.map(k=>k.value),elapsed=0,running=false,then,frame,render
 function draw(){
  const [x,y,z]=values,answer=v==='watch'?elapsed/x:m.compute(...values)
  let s='',more=m.more?.(...values)
- if(id==='mean')more=x===8?'মধ্যক ৬ · প্রচুরক ৮':'মধ্যক ৬ · একক প্রচুরক নেই'
+ if(id==='mean')more='মধ্যক '+Math.max(4,Math.min(x,6))+([2,4,6,8].includes(x)?' · প্রচুরক '+x:' · একক প্রচুরক নেই')
  if(id==='vec')more='বিপরীত ভেক্টর ('+(-x)+', '+(-y)+')'
  if(id==='trig')more='cos θ = '+fmt(cos(x*rad))+' · tan θ = '+fmt(tan(x*rad))
  if(id==='function')more='−5 ≤ x ≤ 5 · '+fmt(z-5*abs(y))+' ≤ f(x) ≤ '+fmt(z+5*abs(y))
@@ -86,7 +86,7 @@ function stop(){clearInterval(sequenceTimer);cancelAnimationFrame(frame);running
 function limit(){return id==='toss'?flight(...values).end:v==='fall'?sqrt(values[1]/4.9):c[0].max}
 function tick(now){
  if(!running)return
- const dt=(now-then)/1000;then=now
+ const dt=Math.max(0,now-then)/1000;then=Math.max(now,then)
  if(id==='pendulum')elapsed+=dt
  else if(continuous){
   const j=v==='wave'?2:0

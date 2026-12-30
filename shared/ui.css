@@ -199,3 +199,34 @@ dialog button{margin:6px auto}
  #lab.biology .bioSwitch,#lab.biology .bioopts,#lab.biology .tools,#lab .bioNote{grid-column:2;margin:0}
 }
 
+
+#lab .solveBox{margin:12px 0 5px;padding:9px 12px;background:#e9f5f3;border-radius:16px;border:1px solid #bededb;min-width:0}
+#lab .solveLabel{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;font-size:16px;color:#07554f}
+#lab .unknown{min-width:0;flex:1 1 165px;max-width:100%;padding:6px 9px;font-size:16px;height:46px}
+#lab .solveBox .quantity{width:100%;margin:5px 0 0;padding:4px;background:white}
+#lab .dependent .typed{background:#095d57;border-color:#095d57;color:white;font-weight:600;width:min(44vw,172px)}
+#lab .solveNote:not(:empty),.auxWarning:not(:empty){background:#fff1d6;color:#773a0c;padding:10px;border-radius:12px;margin:6px 0;overflow-wrap:anywhere}
+#lab .alternatives:empty{display:none}
+#lab.badMain .stage,#lab.badMain .values,#lab.badMain .readings,#lab.badMain .spin,#lab.badMain .workshop,#lab.badMain .readScale,#lab.badMain .flow,#lab.badMain .halves,#lab .badAux .stage,#lab .badAux .readings,#lab .badAux .flow,#lab .badAux .summary,#lab.scaled .spin,#lab.scaled:not(.wide3) .workshop,#lab.scaled:not(.wide3)>.switcher:not(:has(~.experiment)){display:none!important}
+#lab.scaled:not(.wide3):not(:has(.experiment)) .stage{display:block!important}
+#lab.solving .tools button:not(:last-child):not(.plotMode),#lab.solving .commands:not(.experiment .commands),#lab.solving .target{display:none!important}
+#lab.solving .stage svg{pointer-events:none}
+#lab .entry-head{flex-wrap:wrap}
+#lab .entry-head label.entry-label{flex:1 1 96px}
+#lab .number-pad{margin-left:auto;min-width:0;max-width:100%}
+#lab .typed{width:min(33vw,150px)}
+#lab .values,#lab .readings,#lab .summary,#lab .halves,#lab .solveNote{overflow-wrap:anywhere;min-width:0;flex-wrap:wrap}
+#lab .values>*{min-width:0}
+#lab .number-pad [hidden],#lab .adjust[hidden]{display:none!important}
+#lab .typed:focus{width:min(55vw,210px)}
+
+
+#lab .solveBox select{min-width:0;max-width:100%;width:100%;text-overflow:ellipsis}
+#lab .relationship,#lab .panelFormula,#lab .cellFormula{margin-bottom:8px}
+#lab .panelSolve>.choices button:not(:last-child){display:none}
+#lab .solveBox .choices:empty{display:none}
+
+#lab.outOfCell .workshop{display:none!important}
+/* Keep computed values readable without rounding the stored result. */
+#lab .dependent .number-pad{flex:1 1 229px;width:100%}
+#lab .dependent .typed{font-size:16px;width:100%;max-width:100%;padding-inline:2px;letter-spacing:-.25px}

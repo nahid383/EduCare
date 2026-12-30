@@ -28,23 +28,25 @@ function advance(state,F,m,mu,dt){
   panel.append(l);const e=l.querySelector('input');e.oninput=()=>paint();return e
  })
  let state,mass,frame,now,time,show
- const number=x=>Number(x.toFixed(2))
+ const number=x=>Number.isFinite(x)?(+x.toPrecision(6)):'—'
  function paint(dt=0){
-  const [F,mu,m]=fields.map(e=>+e.value);mass=m;window.refreshQuantities?.()
+  const [F,mu,m]=fields.map(e=>+e.value);mass=m
   fields.forEach(e=>e.previousElementSibling.value=e.value)
   time+=dt;state=advance(state,F,mass,mu,dt)
+  panel.speed=state.v;window.refreshQuantities?.()
   const {x,v,q}=state,f=resistance(F,mass,mu,v)
-  const shift=(x*52%52+52)%52,h=54+mass*5
+  const shift=(x*52%52+52)%52,h=54+72*Math.atan(mass/12)*2/Math.PI
   scene.innerHTML=rect(0,223,600,31,'#8298ad')+repeat(13,i=>line(52*i-shift,225,52*i-shift,253,navy,3))+
    rect(235,222-h,130,h,'#ba652e')+rect(241,228-h,118,h-12,'#ffbc72')+text(300,231-h/2,mass+' kg',navy,27)+
    text(300,30,'প্রয়োগ '+F+' N',aqua,24)+text(300,289,'ঘর্ষণ '+number(f)+' N',gold,24)+
-   (show&&F?arrow(300,56,300+4.5*F,56,aqua):'')+(show&&f?arrow(300,246,300+4.5*f,246,gold):'')+
+   (show&&F?arrow(300,56,300+242*Math.tanh(F/54),56,aqua):'')+(show&&f?arrow(300,246,300+242*Math.tanh(f/54),246,gold):'')+
    text(300,97,'ΣF = '+number(F+f)+' N',white,25)
   out.innerHTML=[number(time)+' s',number(x)+' m',number(v)+' m/s',number((F+f)/mass)+' m/s²',number(q)+' J'].map(n=>'<b>'+n+'</b>').join('')
   choices.slice(0,3).forEach((b,i)=>b.setAttribute('aria-pressed',[2,5,10][i]===mass))
   choices[3].setAttribute('aria-pressed',show)
  }
  function pause(){cancelAnimationFrame(frame);frame=null;play.textContent='চালাও'}
+ panel.pauseMotion=pause
  function loop(t){paint(Math.max(0,(t-now)/1000));now=t;frame=requestAnimationFrame(loop)}
  play.onclick=()=>{if(frame)return pause();play.textContent='থামাও';now=performance.now();frame=requestAnimationFrame(loop)}
  step.onclick=()=>{pause();paint(.1)}
@@ -55,7 +57,7 @@ function advance(state,F,m,mu,dt){
  scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);apply(e);if(!frame)play.click()}
  scene.onpointermove=e=>{if(scene.hasPointerCapture(e.pointerId))apply(e)}
  scene.onpointerup=scene.onpointercancel=()=>{fields[0].value=0;paint()}
- scene.onkeydown=e=>{if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();fields[0].value=+fields[0].value+(e.key==='ArrowRight'?1:-1);paint()}}
+ scene.onkeydown=e=>{if(panel.classList.contains('panelSolve'))return;if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();fields[0].value=+fields[0].value+(e.key==='ArrowRight'?1:-1);paint()}}
  Array.from(tab.children).forEach((b,i)=>b.onclick=()=>{pause();dock.hidden=!!i;panel.hidden=!i;Array.from(tab.children).forEach(n=>n.setAttribute('aria-pressed',n===b))})
  reset.click();tab.children[0].click()
  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})

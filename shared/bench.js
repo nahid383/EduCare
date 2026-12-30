@@ -11,7 +11,7 @@ export function make(host,kind){
  const zoom=document.createElement('button')
  zoom.textContent='বড়'
  zoom.onclick=()=>{cam.zoom=cam.zoom===1?1.45:1;zoom.textContent=cam.zoom===1?'বড়':'ছোট';cam.updateProjectionMatrix();draw()}
- const reset=()=>{cam.zoom=1;zoom.textContent='বড়';cam.updateProjectionMatrix();group.rotation.set(.22,-.16,0,'XYZ');draw()}
+ const reset=()=>{cam.zoom=1;zoom.textContent='বড়';cam.updateProjectionMatrix();group.rotation.set(['current','ohm','switchCircuit','circuit','watts'].includes(kind)?1.06:.22,-.16,0,'XYZ');draw()}
  const turn=(x,y)=>{group.rotation.y+=x;group.rotation.x=Math.max(-1.4,Math.min(1.4,group.rotation.x+y));draw()}
  canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId)
  canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId))turn(e.movementX*.012,e.movementY*.012)}
@@ -88,15 +88,27 @@ export function make(host,kind){
    ball(-d/2,H-4,0,.23,red)
   }else if(kind==='chord'){
    circle(0,0,0,4,ice).rotation.x=0
-   let h=.4*x,k=sqrt(16-h*h)
+   let h=.4*x,k=sqrt(Math.max(0,16-h*h))
    rod([-k,h,0],[k,h,0],.11,cyan);if(h)rod([0,0,0],[0,h,0],.085,amber)
    rod([0,0,0],[k,h,0],.06,ice);ball(0,0,0,.21,red)
   }else if(['hyp','triangle','vector','slope','addvec'].includes(kind)){
    let u=kind==='addvec'?x+2*z:x,v=kind==='addvec'?y+z:y
-   let s=kind==='addvec'?.77:.83,A=kind==='addvec'?[0,0,0]:[-4,kind==='slope'?0:-4,0]
-   let B=[A[0]+x*s,A[1]+(kind==='addvec'?y*s:0),0],C=[A[0]+u*s,A[1]+v*s,0]
-   for(let [p,q,c] of [[A,B,cyan],[B,C,amber],[A,C,red]])if(p.join()!=q.join())rod(p,q,.091,c)
-   for(let p of [A,B,C])ball(...p,.16,ice)
+   const add=kind==='addvec',mx=Math.min(0,x,u),my=Math.min(0,add?y:0,v),dx=Math.max(0,x,u)-mx,dy=Math.max(0,add?y:0,v)-my
+   let s=Math.min(14/(dx||1),8.4/(dy||1)),A=[-(mx+dx/2)*s,-(my+dy/2)*s,0]
+   let B=[A[0]+x*s,A[1]+(add?y*s:0),0],C=[A[0]+u*s,A[1]+v*s,0]
+   for(let [p,q,c] of [[A,B,cyan],[B,C,amber],[A,C,red]])if(p.join()!=q.join()){
+    const offset=add&&c===red?.22:0
+    rod([p[0],p[1],offset],[q[0],q[1],offset],.113,c)
+    if(add||kind==='vector'&&c===red){
+     const a=Math.atan2(q[1]-p[1],q[0]-p[0])
+     for(let d of [-.5,.5])rod([q[0],q[1],offset],[q[0]-.78*cos(a+d),q[1]-.78*sin(a+d),offset],.11,c)
+    }
+   }
+   if(!add&&x&&y){
+    const h=Math.sign(x)*Math.min(.62,Math.abs(x*s/3)),v1=Math.sign(y)*Math.min(.62,Math.abs(y*s/3))
+    rod([B[0]-h,B[1],0],[B[0]-h,B[1]+v1,0],.04,ice);rod([B[0]-h,B[1]+v1,0],[B[0],B[1]+v1,0],.04,ice)
+   }
+   for(let p of [A,B,C])ball(...p,.17,ice)
   }else if(kind==='hydro'){
    // Acyclic terminal alkene/alkyne or alkane. Show each C–H explicitly.
    const step=2.18
@@ -130,7 +142,7 @@ export function make(host,kind){
     for(let i=0;i<104;i++)rod(p(i),p(i+1),.095,ice)
     box(0,3.54-h,0,2.3,1.6,2,amber)
    }else if(kind==='fall'||kind==='conserve'){
-    let frac=kind==='fall'?Math.max(0,1-4.9*x*x/y):x/10
+    let frac=kind==='fall'?(y?Math.max(0,1-4.9*x*x/y):0):x/10
     box(0,-4.8,0,10,.36,5,steel);box(-2,0,0,.21,9.5,.22,ice)
     for(let i=0;i<=10;i++)box(-1.72,-4+8*i/10,0,.7,.05,.06,white)
     ball(0,-4+8*frac,0,.62,amber)
@@ -215,20 +227,164 @@ export function make(host,kind){
     }
    }
   }else if(kind==='unitcircle'||kind==='radian'||kind==='circle'||kind==='arc'){
-   let a=x*tau/360,radius=kind==='arc'?.45*y:4
+   let a=x*tau/360,radius=kind==='arc'?2.1+.22*y:4
    circle(0,0,0,radius,steel).rotation.x=0
    rod([-5,0,0],[5,0,0],.045,ice);rod([0,-5,0],[0,5,0],.045,ice)
    let P=[radius*cos(a),radius*sin(a),0]
    rod([0,0,0],P,.085,cyan);ball(...P,.21,white)
    if(Math.abs(P[1])>.001)rod(P,[P[0],0,0],.09,amber)
-   for(let i=0;i<x;i+=3)ball(radius*cos(i*tau/360),radius*sin(i*tau/360),0,.132,cyan)
+   for(let i=0;i<Math.min(x,360);i+=3)ball(radius*cos(i*tau/360),radius*sin(i*tau/360),0,.132,cyan)
   }
  }
+ // Optional spatial apparatus. Geometry is rebuilt on control changes only.
+ let animate=null,frame=null,frozen=false,clock=0,stamp=0
+ const play=document.createElement('button')
+ play.textContent='থামাও';play.hidden=true;host.append(play)
+ function loop(now){
+  frame=null
+  if(!animate||frozen)return
+  if(host.getClientRects().length&&!document.hidden){
+   if(now-stamp>=40){clock+=Math.min(.08,(now-stamp)/1000);stamp=now;animate(clock);draw()}
+   frame=requestAnimationFrame(loop)
+  }
+ }
+ function wake(){if(animate&&!frame&&!frozen&&host.getClientRects().length)frame=requestAnimationFrame(loop)}
+ new ResizeObserver(wake).observe(host)
+ document.addEventListener('visibilitychange',wake)
+ play.onclick=()=>{frozen=!frozen;play.textContent=frozen?'চালাও':'থামাও';wake()}
+ function kit({values:[x,y,z],time=0,connected=true}){
+  const tube=(points,color,R=.09)=>{for(let j=1;j<points.length;j++)rod(points[j-1],points[j],R,color)}
+  const wire=(a,b,c,d,e,f)=>rod([a,b,c],[d,e,f],.09,steel)
+  const slab=(x,y,w,h,c)=>box(x,y,0,w,h,3,c)
+  const arrow=(x,y,z,u,v,c)=>{
+   if(!u&&!v)return
+   const t=Math.atan2(v,u)
+   rod([x,y,z],[x+u,y+v,z],.09,c)
+   for(let i of [-1,1])rod([x+u,y+v,z],[x+u-.48*cos(t+i*.54),y+v-.48*sin(t+i*.54),z],.085,c)
+  }
+  const table=()=>box(0,-4.46,0,16,.38,6,dark)
+  if(kind==='echo'||kind==='ultrasound'){
+   const echo=kind==='echo',d=echo?x*y/2:x*.77,p=-4.7,w=-1+8*Math.atan(d/(echo?100:50))/1.57
+   table()
+   box(-6,-.7,0,2.3,5,3.7,steel);box(-6,-3.7,0,1,1.3,1,ice)
+   for(let i=0;i<6;i++)cyl(-5.1+i*.22,-.75,0,.8+i*.17,.24,i===5?amber:dark).rotation.z=1.571
+   if(echo)for(let i=0;i<6;i++)for(let j=0;j<3;j++)box(w,-3.73+1.17*i,(j-1)*1.83,.85,1.11,1.77,i%2?rust:0xb67354)
+   else for(let i=0;i<4;i++)box(w+.36*i,-.7,0,.36,6,4,i%2?red:0xe8a08b)
+   let waves=Array.from({length:3},(_,i)=>circle(0,-.75,0,1,cyan))
+   if(d>0)animate=t=>{
+    waves.forEach((o,i)=>{let f=(t/(1.6+2.4*(w+1)/8)+i*.11)%1
+     o.position.x=p+(w-p-.38)*(1-Math.abs(1-2*f));o.rotation.set(0,1.571,0);o.scale.setScalar(.99+1.3*f)
+     o.material=f<.5?mats.get(cyan+'-1'):mats.get(amber+'-1')})
+   }
+   else waves.forEach(o=>o.visible=false)
+  }else if(kind==='pendulum'){
+   table()
+   const l=2.7+4.48*Math.atan(x)*2/Math.PI,a=y*Math.PI/180*cos(time*sqrt(z/x)),q=[l*sin(a),4-l*cos(a),0]
+   for(let d of [-1,1])rod([0,-4.32,2.5*d],[0,4,1.3*d],.13,steel)
+   rod([0,4,-1.55],[0,4,1.55],.18,ice);ball(0,4,0,.22,cyan)
+   rod([0,4,0],q,.045,ice);ball(...q,.64,amber)
+   for(let i=0;i<=16;i++){let a=(i-8)*y*Math.PI/1440;ball(l*sin(a),4-l*cos(a),0,.055,cyan)}
+  }else if(['current','ohm','switchCircuit','circuit','watts'].includes(kind)){
+   const net=kind==='circuit',parallel=net&&z===2
+   const I=connected?(net?12/(parallel?x*y/(x+y):x+y):kind==='watts'?x:x/y):0
+   box(0,-.5,0,16,.34,9,dark)
+   const P=(a,b,h=.25)=>[a,h,b]
+   const lines=[]
+   function path(points,i){
+    tube(points,steel,.074)
+    if(i){
+     const curve=new T.CurvePath()
+     for(let j=1;j<points.length;j++)curve.add(new T.LineCurve3(new T.Vector3(...points[j-1]),new T.Vector3(...points[j])))
+     lines.push([curve,i,Array.from({length:Math.ceil(curve.getLength()/1.6)},()=>ball(0,0,0,.16,cyan))])
+    }
+   }
+   path([P(-6,-1.5),P(-6,-3.4),P(-4,-3.4)],I)
+   path([P(-4,-3.4),P(2,-3.4)],parallel?(connected?12/x:0):I)
+   path([P(2,-3.4),P(3,-3.4)],I)
+   if(connected)path([P(3,-3.4),P(4.8,-3.4)],I)
+   path([P(4.8,-3.4),P(6,-3.4),P(6,3.4),P(-6,3.4),P(-6,1.5)],I)
+   for(let a of [3,4.8])ball(a,.25,-3.4,.26,amber)
+   rod(P(3,-3.4),connected?P(4.8,-3.4):P(4.35,-3.4,1.7),.15,rust)
+   cyl(-6,.25,0,.55,3,blue).rotation.x=1.571
+   cyl(-6,.25,I<0?1.2:-1.2,.58,.6,red).rotation.x=1.571
+   if(kind==='current'){
+    cyl(-1,.25,-3.4,.7,.8,steel);ball(-1,1.26,-3.4,.96,I?amber:ice,.62)
+   }else{
+    const resistor=(b,r)=>{
+     cyl(-1,.25,b,.38,3,rust).rotation.z=1.571
+     for(let j=0;j<4;j++)cyl(-2+j*.62,.25,b,.41,.16,[dark,amber,blue,ice][j]).rotation.z=1.571
+    }
+    resistor(-3.4,net?x:y)
+    if(parallel)path([P(-4,-3.4),P(-4,0),P(2,0),P(2,-3.4)],connected?12/y:0)
+    if(net)resistor(parallel?0:3.4,y)
+   }
+   if(I)animate=t=>{for(let [curve,current,beads] of lines)beads.forEach((b,i)=>{
+    b.position.copy(curve.getPointAt((1+i/beads.length-(Math.sign(current)*t*(1+4*Math.atan(Math.abs(current)))/curve.getLength())%1)%1));b.position.y+=.53
+   })}
+  }else if(kind==='coil'){
+   table()
+   for(let j of [-1,1]){box(0,3.6*j,0,10,1.3,1.6,steel);box(4.3*j,0,0,1.4,6.2,1.6,steel)}
+   for(let [a,n,c] of [[-4.3,10,rust],[4.3,Math.max(1,Math.round(30*x/(200+x))),amber]]){
+    const pts=Array.from({length:12*n+1},(_,j)=>[a+1.31*cos(j*tau/12),-2.65+5.3*j/(12*n),1.3*sin(j*tau/12)])
+    tube(pts,c,.08)
+    for(let d of [-1,1])wire(a+1.31,2.65*d,0,Math.sign(a)*7,2.65*d,0)
+    wire(Math.sign(a)*7,2.65,0,Math.sign(a)*7,-2.65,0)
+    ball(Math.sign(a)*7,0,0,.82,dark)
+   }
+   const needles=[-7,7].map(a=>box(a,0,.83,.09,1.22,.08,ice))
+   const flux=Array.from({length:25},()=>ball(0,0,0,.12,cyan))
+   animate=t=>{needles.forEach((o,i)=>o.rotation.z=sin(t*2)*(i?1.5*Math.atan(x/100):1));flux.forEach((o,i)=>{
+    let p=(i*4/25+.28*cos(t*2)+4)%4
+    o.position.set(p<1?-4.3+8.6*p:p<2?4.3:p<3?4.3-8.6*(p-2):-4.3,p<1?3.6:p<2?3.6-7.2*(p-1):p<3?-3.6:-3.6+7.2*(p-3),1.6)
+   })}
+  }else if(kind==='net'||kind==='force'||kind==='work'){
+   table();slab(0,-2.55,3.7,3.45,rust)
+   if(kind==='work'){const L=5.5*y/(4+y);arrow(0,-.8,0,L*cos(x*tau/360),L*sin(x*tau/360),amber);arrow(0,-3.3,2,6*z/(5+z),0,cyan)}
+   else{
+    let x1=kind==='net'?x:Math.max(0,x),x2=kind==='net'?y:Math.max(0,-x)
+    let s=4.8/Math.max(15,x1,x2)
+    arrow(1.86,-2.3,0,x1*s,0,cyan);arrow(-1.86,-2.3,0,-x2*s,0,amber)
+    arrow(0,1.5,0,kind==='force'?5*Math.tanh(x/y/3):(x1-x2)*s,0,white)
+   }
+  }else if(kind==='mole'||kind==='acid'||kind==='ion'||kind==='neutral'){
+   jar(0,3.35,4.5,blue)
+   let N=kind==='mole'?Math.min(40,Math.ceil(x/9)):Math.min(48,kind==='acid'?2*y:x+y)
+   for(let j=0;j<N;j++){
+    let b=2.6*cos(j*2.4),d=2.4*sin(j*2.4),a=-3.55+(j*1.41)%3.6
+    if(kind==='mole'||kind==='neutral'&&j<Math.min(x,y)){
+     ball(b,a,d,.32,red);ball(b-.32,a+.24,d,.22,white);ball(b+.32,a+.24,d,.22,white)
+    }else ball(b,a,d,.28,kind==='acid'?j%2?cyan:amber:j<x?amber:cyan)
+   }
+  }else if(kind==='square'||kind==='ratio'||kind==='partition'){
+   const total=kind==='ratio'?Math.max(x+y,z+z*y/x):x+y
+   let f=kind==='square'?8/total:13/total
+   if(kind==='square'){
+    for(let [u,a] of [[-y,x],[x,y]])for(let [v,b] of [[-y,x],[x,y]])box(u*f/2,v*f/2,0,a*f-.01,b*f-.01,.73,a===b?u<0?amber:rust:cyan)
+   }else for(let i=0;i<2;i++){
+    let a=i&&kind==='ratio'?z:x,b=i&&kind==='ratio'?z*y/x:y
+    box(-6.5+a*f/2,1.6-i*3,0,a*f,1.6,1.5,cyan);box(-6.5+(a+b/2)*f,1.6-i*3,0,b*f,1.6,1.5,amber)
+   }
+  }else if(kind==='prob'){
+   table();box(0,-1.4,0,12,5.5,4,ice,.15)
+   const n=Math.min(40,x+y)
+   for(let i=0;i<n;i++)ball(-5+i%10*1.1,-3.5+Math.floor(i/10)*1.1,0,.5,i<Math.round(n*x/(x+y))?red:blue)
+  }else return false
+  return true
+ }
+
+
  function update(data){
+  if(data.values&&data.values.some(v=>!Number.isFinite(v)||Math.abs(v)>1e6))return
+  if(data.values&&['hydro','molecule','metal','salt','molar','arc','radian','covalent'].includes(kind)&&data.values.some(v=>Math.abs(v)>1100))return
   group.clear()
   if(kind==='electro'||kind==='galvanic')bath(data)
-  else solids(data.values,data.t)
+  else {
+   animate=null
+   if(!kit(data))solids(data.values,data.t)
+   play.hidden=!animate
+   if(animate){animate(clock);wake()}
+  }
   draw()
  }
- return {update,reset}
+ return {update,reset(){clock=0;frozen=false;play.textContent='থামাও';reset();wake()}}
 }

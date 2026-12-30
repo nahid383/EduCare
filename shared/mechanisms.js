@@ -15,13 +15,13 @@ function mechanism(k,[x,y,z],A){
  if(switches.includes(k)){
  const net=k==='circuit',parallel=net&&z===2,I=!closedLoop?0:net?12/A:k==='watts'?x:A,V=net?12:k==='watts'?x*y:k==='current'?null:x
  const wire='M68 120V58H420M500 58H536V228H68V160',bridge='M420 58L500 '+(closedLoop?58:19)
- s=tube(wire,grey,8)+tube(bridge,gold,6)+dot(420,58,8)+dot(500,58,8)+line(38,120,98,120,pink,7)+line(51,160,85,160,aqua,6)+label(25,123,'+',pink)+label(25,169,'−',aqua)+label(122,191,V===null?'উৎস':fmt(V)+' V')
+ s=tube(wire,grey,8)+tube(bridge,gold,6)+dot(420,58,8)+dot(500,58,8)+(x<0?line(51,120,85,120,aqua,6)+line(38,160,98,160,pink,7)+label(25,123,'−',aqua)+label(25,169,'+',pink):line(38,120,98,120,pink,7)+line(51,160,85,160,aqua,6)+label(25,123,'+',pink)+label(25,169,'−',aqua))+label(122,191,V===null?'উৎস':fmt(V)+' V')
  const resistor=(a,b,R)=>rect(a-52,b-18,104,36,k==='watts'?'hsl('+Math.max(1,49-A/18)+' 90% 65%)':aqua,10)+text(a,b+7,R+' Ω',navy,22)
  if(parallel)s+=tube('M140 58V157H400V58',grey,8)+resistor(270,157,y)
  if(net)s+=resistor(parallel?270:262,58,x)+(parallel?'':resistor(270,228,y))
  else if(k==='current')s+=dot(263,58,30,I?gold:grey)+tube('M240 58l12 -12 22 24 12 -12',navy)
  else s+=resistor(270,58,y)
- const flows=(p,q,current,n)=>current?'<g data-current="'+current+'">'+stream(p,blue,n,Math.max(1.8,n/(1+Math.sqrt(current)*2)),7,'−')+stream(q,gold,Math.ceil(n/2),Math.max(1.8,n/(1+Math.sqrt(current)*2)),4)+'</g>':''
+ const flows=(p,q,current,n)=>current?'<g data-current="'+current+'">'+stream(current<0?q:p,blue,n,Math.max(1.8,n/(1+Math.sqrt(Math.abs(current))*2)),7,'−')+stream(current<0?p:q,gold,Math.ceil(n/2),Math.max(1.8,n/(1+Math.sqrt(Math.abs(current))*2)),4)+'</g>':''
  if(I){
  s+=flows('M68 160V228H536V58H400','M400 47H547V240H57V161',I,12)+flows('M140 58H68V120','M57 120V47H140',I,3)
  s+=flows('M400 58H140','M140 34H400',parallel?12/x:I,5)
@@ -29,7 +29,7 @@ function mechanism(k,[x,y,z],A){
  }
  s+=label(272,110,parallel?fmt(closedLoop?12/x:0)+' A':fmt(I)+' A',gold)
  if(parallel)s+=label(272,211,fmt(closedLoop?12/y:0)+' A',gold)
- return !I?s+label(300,265,closedLoop?'প্রবাহ নেই':'সুইচ খোলা · 0 A'):s+label(159,265,'e⁻  ←  উপরের তার',blue)+label(440,265,'প্রবাহ  →',gold)
+ return !I?s+label(300,265,closedLoop?'প্রবাহ নেই':'সুইচ খোলা · 0 A'):s+label(159,265,I<0?'e⁻  →  উপরের তার':'e⁻  ←  উপরের তার',blue)+label(440,265,I<0?'প্রবাহ  ←':'প্রবাহ  →',gold)
  }
  if(k==='half'){
  let count=0
